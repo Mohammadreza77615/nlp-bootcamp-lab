@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlp-bootcamp-lab"
+version = "0.1.0"
+description = "Educational Persian text classification, job parsing and movie recommendations"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = ["pandas>=2", "scikit-learn>=1.3", "hazm>=0.10", "beautifulsoup4>=4.12", "joblib>=1.3"]
+
+[project.optional-dependencies]
+scraping = ["selenium>=4"]
+notebook = ["jupyterlab", "matplotlib", "seaborn", "arabic-reshaper", "python-bidi", "tqdm", "pyarrow"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+nlp-lab = "nlp_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
